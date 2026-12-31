@@ -11,7 +11,10 @@
     "clean": "tsc --build --clean",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:todo": "vitest run --config vitest.todo.config.ts"
+    "test:todo": "vitest run --config vitest.todo.config.ts",
+    "db:generate": "pnpm --filter @activation-agent/db generate",
+    "db:migrate": "pnpm --filter @activation-agent/db migrate",
+    "db:seed": "pnpm --filter @activation-agent/db seed"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -22,8 +22,23 @@ pnpm --filter @activation-agent/api dev   # http://localhost:3000
 pnpm --filter @activation-agent/web dev   # http://localhost:5173
 ```
 
-Nothing needs environment variables locally yet. When it does, copy
-`.env.example` to `.env`.
+The two apps need no environment variables locally yet. The database commands do:
+copy `.env.example` to `.env`.
+
+## Database
+
+Postgres on Neon's free plan, which needs no card. Create a project there and put its
+connection string in `.env` as `DATABASE_URL`. Use the direct one, with "Connection
+pooling" off, because migrations do not work through the pooler. Then:
+
+```sh
+pnpm db:migrate   # create or update the tables
+pnpm db:seed      # add 3 fictional customers; safe to run again
+```
+
+After a change to `packages/db/src/schema.ts`, run `pnpm db:generate` and commit the
+new file in `packages/db/migrations`. Tests need no database: they run the same
+migrations on PGlite, which is Postgres inside the test process.
 
 ## Deploy
 
