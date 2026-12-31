@@ -7,6 +7,8 @@
 - `pnpm install`
 - `pnpm build`, `pnpm lint`, `pnpm test`: must pass before every PR; CI runs all three
 - `pnpm test:todo`: the author's intentionally failing tests
+- `pnpm db:generate`: writes a migration after a change to `packages/db/src/schema.ts`.
+  Never edit a migration that is already in `main`
 
 ## Structure
 
