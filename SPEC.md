@@ -113,7 +113,7 @@ Money is stored as an integer in the smallest currency unit.
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Liveness |
-| `POST /runs` | Start a live run (rate limited) |
+| `POST /runs` | Start a live run (bot check, daily limit) |
 | `POST /runs/:id/advance` | Execute exactly one step |
 | `POST /runs/:id/reply` | Customer message |
 | `POST /runs/:id/approval` | Approve or reject a draft version |
@@ -121,6 +121,9 @@ Money is stored as an integer in the smallest currency unit.
 
 Public visitors use fictional customers only. Free text is length limited and
 treated as untrusted input.
+
+The API verifies a bot check before a live run starts, and limits how many
+requests each visitor can make.
 
 ## 9. Evals
 

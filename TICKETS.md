@@ -72,6 +72,10 @@ Depends on: T06
 Depends on: T07
 - [ ] All endpoints from spec section 8 work, with validation and clear errors
 - [ ] The 6th live run of the day is refused, enforced in the database
+- [ ] A live run starts only after the API verifies a bot check, on a free plan
+      (such as Cloudflare Turnstile); a missing or failed check is refused
+- [ ] Requests are rate limited per visitor, with a clear error over the limit;
+      the number is added to spec section 6
 - [ ] Free text is length limited
 - [ ] An approval for an old draft version returns a conflict error
 
