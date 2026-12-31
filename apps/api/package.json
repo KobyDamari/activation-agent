@@ -10,8 +10,17 @@
     }
   },
   "dependencies": {
+    "@activation-agent/agent": "workspace:*",
     "@activation-agent/core": "workspace:*",
     "@activation-agent/db": "workspace:*",
-    "@activation-agent/agent": "workspace:*"
+    "hono": "^5.0.7"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@types/node": "^24.19.5"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --build && node dist/dev.js"
   }
 }

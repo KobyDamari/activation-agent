@@ -1,0 +1,7 @@
+// Local server only. Vercel runs index.ts directly.
+import { serve } from "@hono/node-server";
+import app from "./index.js";
+
+serve({ fetch: app.fetch, port: 3000 }, ({ port }) => {
+  console.log(`API on http://localhost:${port}`);
+});

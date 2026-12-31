@@ -7,7 +7,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "tsc --build",
+    "build": "tsc --build && pnpm --filter @activation-agent/web build",
     "clean": "tsc --build --clean",
     "lint": "eslint .",
     "test": "vitest run",
